@@ -1,0 +1,111 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Bonita_Get_Data" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_verifie" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_email" Type="OutArgument(x:String)" />
+    <x:Property Name="out_moyenne" Type="OutArgument(x:Double)" />
+    <x:Property Name="out_budget" Type="OutArgument(x:Double)" />
+    <x:Property Name="in_mode" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Bonita_Get_Data_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Http</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Bonita_Get_Data" sap:VirtualizedContainerService.HintSize="449.6,1500.0" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="loginResponse" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="loginHeaders" />
+      <Variable x:TypeArguments="x:String" Name="apiToken" />
+      <Variable x:TypeArguments="x:String" Name="sessionID" />
+      <Variable x:TypeArguments="x:String" Name="debugLog" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:HttpClient Body="{x:Null}" ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" StatusCode="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" AuthenticationType="None" BodyFormat="application/xml" DisplayName="HTTP Request - Login" EnableSSLVerification="True" EndPoint="http://localhost:57556/bonita/loginservice" sap:VirtualizedContainerService.HintSize="387.2,71.2" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" ResponseHeaders="[loginHeaders]" Result="[loginResponse]" TimeoutMS="6000">
+      <ui:HttpClient.Attachments>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.Attachments>
+      <ui:HttpClient.Cookies>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.Cookies>
+      <ui:HttpClient.Headers>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.Headers>
+      <ui:HttpClient.Parameters>
+        <InArgument x:TypeArguments="x:String" x:Key="username">install</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="password">install</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="redirect">false</InArgument>
+      </ui:HttpClient.Parameters>
+      <ui:HttpClient.UrlSegments>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.UrlSegments>
+    </ui:HttpClient>
+    <Assign DisplayName="Extract Token" sap:VirtualizedContainerService.HintSize="387.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[apiToken]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(loginHeaders("Set-Cookie"), "X-Bonita-API-Token=([^;]+)").Groups(1).Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extract Session ID" sap:VirtualizedContainerService.HintSize="387.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[sessionID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(loginHeaders("Set-Cookie"), "JSESSIONID=([^;]+)").Groups(1).Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="try {&#xA;    var handler = new System.Net.Http.HttpClientHandler { UseCookies = false };&#xA;    using (var client = new System.Net.Http.HttpClient(handler))&#xA;    {&#xA;        client.DefaultRequestHeaders.Add(&quot;X-Bonita-API-Token&quot;, apiToken);&#xA;        client.DefaultRequestHeaders.Add(&quot;Cookie&quot;, $&quot;JSESSIONID={sessionID}; X-Bonita-API-Token={apiToken}&quot;);&#xA;&#xA;        var response = client.GetAsync(&quot;http://localhost:57556/bonita/API/bpm/humanTask?f=state=ready&quot;).Result;&#xA;        string taskData = response.Content.ReadAsStringAsync().Result;&#xA;        &#xA;        var match = System.Text.RegularExpressions.Regex.Match(taskData, @&quot;&quot;&quot;id&quot;&quot;:&quot;&quot;(\d+)&quot;&quot;&quot;);&#xA;        if (match.Success) {&#xA;            string tid = match.Groups[1].Value;&#xA;            var caseMatch = System.Text.RegularExpressions.Regex.Match(taskData, @&quot;&quot;&quot;caseId&quot;&quot;:&quot;&quot;(\d+)&quot;&quot;&quot;);&#xA;            string cid = caseMatch.Groups[1].Value;&#xA;            &#xA;            string mode = (in_mode ?? &quot;&quot;).Trim().ToUpper();&#xA;            if (mode == &quot;GET&quot;) {&#xA;                var varRes = client.GetAsync($&quot;http://localhost:57556/bonita/API/bpm/caseVariable?f=case_id={cid}&quot;).Result;&#xA;                string varData = varRes.Content.ReadAsStringAsync().Result;&#xA;                &#xA;                debugLog = &quot;RAW_JSON:&quot; + (varData.Length &gt; 200 ? varData.Substring(0, 200) : varData);&#xA;                &#xA;                Func&lt;string, string, string&gt; extract = (json, name) =&gt; {&#xA;                    var m = System.Text.RegularExpressions.Regex.Match(json, @&quot;\{[^}]*&quot;&quot;name&quot;&quot;:&quot;&quot;&quot; + name + @&quot;&quot;&quot;[^}]*&quot;&quot;value&quot;&quot;:&quot;&quot;?([^&quot;&quot;,}]+)&quot;&quot;?&quot;, System.Text.RegularExpressions.RegexOptions.IgnoreCase);&#xA;                    return m.Success ? m.Groups[1].Value.Trim().Replace(&quot;\&quot;&quot;,&quot;&quot;) : &quot;0&quot;;&#xA;                };&#xA;&#xA;                out_email = extract(varData, &quot;email&quot;);&#xA;                string sMoy = extract(varData, &quot;moyenne&quot;);&#xA;                string sBud = extract(varData, &quot;budget&quot;);&#xA;                &#xA;                double.TryParse(sMoy.Replace(&quot;,&quot;, &quot;.&quot;), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double dMoy);&#xA;                double.TryParse(sBud.Replace(&quot;,&quot;, &quot;.&quot;), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double dBud);&#xA;                &#xA;                out_moyenne = dMoy; out_budget = dBud;&#xA;                if (dBud &gt; 0) debugLog = $&quot;OK|Email:{out_email}|Moy:{dMoy}|Bud:{dBud}&quot;;&#xA;            } else {&#xA;                client.PutAsync($&quot;http://localhost:57556/bonita/API/bpm/humanTask/{tid}&quot;, new System.Net.Http.StringContent(&quot;{\&quot;assigned_id\&quot;:\&quot;4\&quot;}&quot;, System.Text.Encoding.UTF8, &quot;application/json&quot;)).Wait();&#xA;                string jsonBody = &quot;{\&quot;verifie\&quot;:&quot; + (in_verifie ? &quot;true&quot; : &quot;false&quot;) + &quot;}&quot;;&#xA;                client.PostAsync($&quot;http://localhost:57556/bonita/API/bpm/userTask/{tid}/execution&quot;, new System.Net.Http.StringContent(jsonBody, System.Text.Encoding.UTF8, &quot;application/json&quot;)).Wait();&#xA;                debugLog = &quot;SET_DONE&quot;;&#xA;&#xA;                if (in_verifie) {&#xA;                    System.Threading.Thread.Sleep(2000);&#xA;                    var nextRes = client.GetAsync($&quot;http://localhost:57556/bonita/API/bpm/humanTask?f=state=ready&amp;f=caseId={cid}&quot;).Result;&#xA;                    string nextData = nextRes.Content.ReadAsStringAsync().Result;&#xA;                    var nextMatch = System.Text.RegularExpressions.Regex.Match(nextData, @&quot;&quot;&quot;id&quot;&quot;:&quot;&quot;(\d+)&quot;&quot;&quot;);&#xA;                    if (nextMatch.Success) {&#xA;                        string nextTid = nextMatch.Groups[1].Value;&#xA;                        string url = $&quot;http://localhost:57556/bonita/portal/homepage#?id={nextTid}&amp;_p=bonita%2Fprocess-task&quot;;&#xA;                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });&#xA;                        debugLog += &quot;|BROWSER_OPENED&quot;;&#xA;                    } else {&#xA;                        debugLog += &quot;|NEXT_TASK_NOT_FOUND&quot;;&#xA;                    }&#xA;                }&#xA;            }&#xA;        } else { debugLog = &quot;NO_TASK&quot;; }&#xA;    }&#xA;} catch (Exception ex) { debugLog = &quot;ERR:&quot; + ex.Message; }" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="387.2,164.8" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="apiToken">[apiToken]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="sessionID">[sessionID]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_verifie">[in_verifie]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_mode">[in_mode]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_email">[out_email]</OutArgument>
+        <OutArgument x:TypeArguments="x:Double" x:Key="out_moyenne">[out_moyenne]</OutArgument>
+        <OutArgument x:TypeArguments="x:Double" x:Key="out_budget">[out_budget]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="debugLog">[debugLog]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Diagnostic" sap:VirtualizedContainerService.HintSize="387.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;DIAGNOSTIC FINAL : &quot; + debugLog]" />
+  </Sequence>
+</Activity>

@@ -1,0 +1,123 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Poll_Notifications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_taskName" Type="OutArgument(x:String)" />
+    <x:Property Name="out_email" Type="OutArgument(x:String)" />
+    <x:Property Name="out_taskId" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Poll_Notifications_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Http</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Poll_Notifications" sap:VirtualizedContainerService.HintSize="449.6,1500.0" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="loginResponse" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="loginHeaders" />
+      <Variable x:TypeArguments="x:String" Name="apiToken" />
+      <Variable x:TypeArguments="x:String" Name="sessionID" />
+      <Variable x:TypeArguments="x:String" Name="debugLog" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:HttpClient Body="{x:Null}" ClientCertificate="{x:Null}" ClientCertificatePassword="{x:Null}" ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" FileAttachments="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseAttachment="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" StatusCode="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" AuthenticationType="None" BodyFormat="application/xml" DisplayName="HTTP Request - Login" EnableSSLVerification="True" EndPoint="http://localhost:57556/bonita/loginservice" sap:VirtualizedContainerService.HintSize="387.2,71.2" sap2010:WorkflowViewState.IdRef="HttpClient_1" Method="POST" ResponseHeaders="[loginHeaders]" Result="[loginResponse]" TimeoutMS="6000">
+      <ui:HttpClient.Attachments>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.Attachments>
+      <ui:HttpClient.Cookies>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.Cookies>
+      <ui:HttpClient.Headers>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.Headers>
+      <ui:HttpClient.Parameters>
+        <InArgument x:TypeArguments="x:String" x:Key="username">install</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="password">install</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="redirect">false</InArgument>
+      </ui:HttpClient.Parameters>
+      <ui:HttpClient.UrlSegments>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </ui:HttpClient.UrlSegments>
+    </ui:HttpClient>
+    <Assign DisplayName="Extract Token" sap:VirtualizedContainerService.HintSize="387.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[apiToken]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(loginHeaders("Set-Cookie"), "X-Bonita-API-Token=([^;]+)").Groups(1).Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extract Session ID" sap:VirtualizedContainerService.HintSize="387.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[sessionID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(loginHeaders("Set-Cookie"), "JSESSIONID=([^;]+)").Groups(1).Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="try {&#xA;    var handler = new System.Net.Http.HttpClientHandler { UseCookies = false };&#xA;    using (var client = new System.Net.Http.HttpClient(handler))&#xA;    {&#xA;        client.DefaultRequestHeaders.Add(&quot;X-Bonita-API-Token&quot;, apiToken);&#xA;        client.DefaultRequestHeaders.Add(&quot;Cookie&quot;, $&quot;JSESSIONID={sessionID}; X-Bonita-API-Token={apiToken}&quot;);&#xA;&#xA;        var response = client.GetAsync(&quot;http://localhost:57556/bonita/API/bpm/humanTask?f=state=ready&amp;c=100&quot;).Result;&#xA;        string taskData = response.Content.ReadAsStringAsync().Result;&#xA;        &#xA;        var taskMatches = System.Text.RegularExpressions.Regex.Matches(taskData, @&quot;\{[^\}]*\}&quot;);&#xA;        string foundNames = &quot;&quot;;&#xA;        foreach(System.Text.RegularExpressions.Match tm in taskMatches) {&#xA;            string tName = &quot;&quot;;&#xA;            var nameMatch = System.Text.RegularExpressions.Regex.Match(tm.Value, @&quot;&quot;&quot;name&quot;&quot;:&quot;&quot;([^&quot;&quot;]+)&quot;&quot;&quot;);&#xA;            if(nameMatch.Success) {&#xA;                tName = nameMatch.Groups[1].Value;&#xA;                foundNames += tName + &quot;,&quot;;&#xA;            }&#xA;            &#xA;            if (tName == &quot;notif-accepte&quot; || tName == &quot;notif_refus&quot; || tName == &quot;notif_accepte&quot; || tName == &quot;notif-refus&quot;) {&#xA;                var idMatch = System.Text.RegularExpressions.Regex.Match(tm.Value, @&quot;&quot;&quot;id&quot;&quot;:&quot;&quot;(\d+)&quot;&quot;&quot;);&#xA;                var caseMatch = System.Text.RegularExpressions.Regex.Match(tm.Value, @&quot;&quot;&quot;caseId&quot;&quot;:&quot;&quot;(\d+)&quot;&quot;&quot;);&#xA;                if (idMatch.Success &amp;&amp; caseMatch.Success) {&#xA;                    out_taskName = tName;&#xA;                    out_taskId = idMatch.Groups[1].Value;&#xA;                    string cid = caseMatch.Groups[1].Value;&#xA;                    &#xA;                    var varRes = client.GetAsync($&quot;http://localhost:57556/bonita/API/bpm/caseVariable?f=case_id={cid}&quot;).Result;&#xA;                    string varData = varRes.Content.ReadAsStringAsync().Result;&#xA;                    var emailMatch = System.Text.RegularExpressions.Regex.Match(varData, @&quot;\{[^}]*&quot;&quot;name&quot;&quot;:&quot;&quot;email&quot;&quot;[^}]*&quot;&quot;value&quot;&quot;:&quot;&quot;?([^&quot;&quot;,}]+)&quot;&quot;?&quot;);&#xA;                    if (emailMatch.Success) out_email = emailMatch.Groups[1].Value.Trim().Replace(&quot;\&quot;&quot;, &quot;&quot;);&#xA;                    &#xA;                    debugLog = &quot;FOUND|&quot; + out_taskName + &quot;|&quot; + out_email;&#xA;                    &#xA;                    client.PutAsync($&quot;http://localhost:57556/bonita/API/bpm/humanTask/{out_taskId}&quot;, new System.Net.Http.StringContent(&quot;{\&quot;assigned_id\&quot;:\&quot;4\&quot;}&quot;, System.Text.Encoding.UTF8, &quot;application/json&quot;)).Wait();&#xA;                    client.PostAsync($&quot;http://localhost:57556/bonita/API/bpm/userTask/{out_taskId}/execution&quot;, new System.Net.Http.StringContent(&quot;{}&quot;, System.Text.Encoding.UTF8, &quot;application/json&quot;)).Wait();&#xA;                    &#xA;                    // Standardize the output name for the Switch activity&#xA;                    if (tName == &quot;notif_accepte&quot;) out_taskName = &quot;notif-accepte&quot;;&#xA;                    if (tName == &quot;notif-refus&quot;) out_taskName = &quot;notif_refus&quot;;&#xA;                    return;&#xA;                }&#xA;            }&#xA;        }&#xA;        debugLog = &quot;NO_NOTIFICATIONS_FOUND. Tâches vues: &quot; + foundNames;&#xA;    }&#xA;} catch (Exception ex) { debugLog = &quot;ERR:&quot; + ex.Message; }" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="387.2,164.8" sap2010:WorkflowViewState.IdRef="InvokeCode_1" Language="CSharp">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="apiToken">[apiToken]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="sessionID">[sessionID]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_taskName">[out_taskName]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_taskId">[out_taskId]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_email">[out_email]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="debugLog">[debugLog]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log Diagnostic" sap:VirtualizedContainerService.HintSize="387.2,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;DIAGNOSTIC FINAL : &quot; + debugLog]" />
+    <If Condition="[not String.IsNullOrEmpty(out_taskName)]" DisplayName="If task found" sap:VirtualizedContainerService.HintSize="449.6,400" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Switch x:TypeArguments="x:String" DisplayName="Switch Task Name" Expression="[out_taskName]" sap:VirtualizedContainerService.HintSize="336.8,164" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" x:Key="notif-accepte" DisplayName="Invoke NotifAccepte" sap:VirtualizedContainerService.HintSize="333.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="NotifAccepte.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_email">[out_email]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" x:Key="notif_refus" DisplayName="Invoke NotifRefus" sap:VirtualizedContainerService.HintSize="333.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="NotifRefus.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_email">[out_email]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Switch>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

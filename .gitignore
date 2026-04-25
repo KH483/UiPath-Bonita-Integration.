@@ -1,0 +1,7 @@
+.local/
+.settings/
+.tmh/
+*.bak
+*.cache
+*.screencast
+~*
